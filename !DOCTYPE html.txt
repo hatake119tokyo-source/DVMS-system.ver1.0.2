@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>検索システム</title>
+</head>
+<body>
+  <h1>プレイヤー検索</h1>
+  <input type="text" id="query" placeholder="Discord ID や ゲーム名など">
+  <button onclick="search()">検索</button>
+  <div id="result"></div>
+
+  <script>
+    async function search() {
+      const q = document.getElementById('query').value;
+      const url = 'https://script.google.com/macros/s/AKfycbxQGFZ18mNMEnz6oTFI78iM-qMCVQ566TMvY3V7ieU8riM5FRVRUa_J-JW_d5ZJLZwyQQ/exec?q=' + encodeURIComponent(q);
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.length === 0) {
+          document.getElementById('result').innerHTML = "該当なし";
+        } else {
+          let html = "<ul>";
+          data.forEach(item => {
+            html += `<li>
+              Discord ID: ${item.discordId}<br>
+              MCSV: ${item.mcsv}<br>
+              MCO: ${item.mco}<br>
+              ゲーム名: ${item.mcsvGameName}<br>
+              Minecraft ID: ${item.minecraftId}<br>
+              MCSV違反歴: ${item.mcsvViolations}<br>
+              MCO違反歴: ${item.mcoViolations}<br>
+              MCSV認証状態: ${item.mcsvVerified}<br>
+              MCO認証状態: ${item.mcoVerified}<br>
+              MCSV認可者: ${item.mcsvApprover}<br>
+              MCO認可者: ${item.mcoApprover}<br>
+              MCO大隊: ${item.mcoBattalion}<br>
+              MCO中隊: ${item.mcoCompany}<br>
+              MCO小隊: ${item.mcoSquad}
+            </li><hr>`;
+          });
+          html += "</ul>";
+          document.getElementById('result').innerHTML = html;
+        }
+      } catch (error) {
+        document.getElementById('result').innerHTML = "エラー：" + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
+
